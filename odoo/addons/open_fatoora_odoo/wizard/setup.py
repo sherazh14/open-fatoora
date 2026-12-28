@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 
@@ -7,7 +7,7 @@ class OpenFatooraSetup(models.TransientModel):
     _description = "Set up Fatoora"
 
     company_id = fields.Many2one("res.company", default=lambda self: self.env.company, readonly=True)
-    journal_id = fields.Many2one("account.journal", string="Sales journal")
+    journal_id = fields.Many2one("account.journal", string="Sales journal", default=lambda self: self._default_journal())
     mode = fields.Selection(related="company_id.l10n_sa_api_mode", string="Current company mode")
     missing_details = fields.Text(compute="_compute_company_details")
     edi_enabled = fields.Boolean(compute="_compute_journal_state")
@@ -19,6 +19,12 @@ class OpenFatooraSetup(models.TransientModel):
         "account.move", compute="_compute_checked_invoice", string="Last accepted sandbox invoice",
     )
     preview = fields.Boolean(string="Show example (no submission)")
+
+    def _default_journal(self):
+        journals = self.env["account.journal"].search([
+            ("company_id", "=", self.env.company.id), ("type", "=", "sale"), ("country_code", "=", "SA"),
+        ], limit=2)
+        return journals if len(journals) == 1 else False
 
     @api.depends("company_id")
     @api.depends_context("lang")
@@ -128,22 +134,53 @@ class OpenFatooraSetup(models.TransientModel):
         )
         return action
 
+    def action_view_test_invoice(self):
+        self._check_sales_journal()
+        if self.mode != "sandbox" or not self.checked_invoice_id:
+            raise UserError(self.env._("No accepted Sandbox invoice was found for this journal."))
+        return self.checked_invoice_id.get_formview_action()
+
     def action_test_invoice(self):
         journal = self._check_sales_journal()
-        if self.mode != "sandbox" or not self.connected:
+        if self.mode != "sandbox" or self.missing_details or not self.connected:
             raise UserError(self.env._("Connect the journal in Sandbox before checking a test invoice."))
-        if self.checked_invoice_id:
-            return self.checked_invoice_id.get_formview_action()
-        # Return a blank draft form. Confirmation and any submission remain Odoo's normal actions.
-        return {
-            "type": "ir.actions.act_window",
-            "name": self.env._("Sandbox invoice"),
-            "res_model": "account.move",
-            "view_mode": "form",
-            "views": [(self.env.ref("account.view_move_form").id, "form")],
-            "target": "current",
-            "context": dict(
-                self.env.context, default_company_id=self.company_id.id,
-                default_journal_id=journal.id, default_move_type="out_invoice",
-            ),
-        }
+        moves = self.env["account.move"]
+        draft = moves.search([
+            ("company_id", "=", self.company_id.id), ("journal_id", "=", journal.id),
+            ("move_type", "=", "out_invoice"), ("state", "=", "draft"),
+            ("open_fatoora_sample", "=", True),
+        ], limit=1)
+        if draft:
+            return draft.get_formview_action()
+        tax = self.env["account.tax"].search([
+            ("company_id", "=", self.company_id.id), ("type_tax_use", "=", "sale"),
+            ("amount_type", "=", "percent"), ("amount", "=", 15), ("price_include", "=", False),
+        ], limit=1)
+        if not tax:
+            raise UserError(self.env._("Enable a 15% sales tax excluded from the price before creating the sample."))
+        partners = self.env["res.partner"]
+        country = self.env.ref("base.sa")
+        partner = partners.search([
+            ("company_id", "=", self.company_id.id), ("ref", "=", "OPEN-FATOORA-SANDBOX"),
+            ("is_company", "=", False), ("parent_id", "=", False), ("country_id", "=", country.id),
+        ], limit=1) or partners.create({
+            "name": self.env._("Fatoora Sandbox Customer"),
+            "company_id": self.company_id.id,
+            "country_id": country.id,
+            "ref": "OPEN-FATOORA-SANDBOX",
+        })
+        draft = moves.create({
+            "company_id": self.company_id.id,
+            "journal_id": journal.id,
+            "move_type": "out_invoice",
+            "partner_id": partner.id,
+            "invoice_date": fields.Date.context_today(self.with_context(tz="Asia/Riyadh")),
+            "open_fatoora_sample": True,
+            "invoice_line_ids": [Command.create({
+                "name": self.env._("Sandbox sample service"),
+                "quantity": 1,
+                "price_unit": 100,
+                "tax_ids": [Command.set(tax.ids)],
+            })],
+        })
+        return draft.get_formview_action()

@@ -77,17 +77,51 @@ class TestOpenFatoora(TestSaEdiCommon):
         with self.assertRaises(UserError):
             wizard.action_test_invoice()
 
-    def test_connected_journal_opens_test_draft_or_accepted_invoice(self):
+    def test_connected_journal_creates_a_prefilled_sample_without_sending(self):
+        setup = self.env["open.fatoora.setup"].with_company(self.company)
+        self.assertEqual(setup.create({}).journal_id, self.customer_invoice_journal)
         wizard = self._wizard()
         self.assertTrue(wizard.connected)
         self.assertTrue(wizard.certificate_expiry)
-        self.assertFalse(wizard.action_test_invoice().get("res_id"))
         with self.assertRaises(UserError):
             wizard.action_onboard()
-        invoice = self._invoice()
+        with patch.object(self.env.registry["account.journal"], "_l10n_sa_api_clearance") as submit:
+            action = wizard.action_test_invoice()
+            self.assertEqual(action["res_id"], wizard.action_test_invoice()["res_id"])
+            submit.assert_not_called()
+        invoice = self.env["account.move"].browse(action["res_id"])
+        self.assertEqual(invoice.state, "draft")
+        self.assertFalse(invoice.edi_document_ids)
+        self.assertTrue(invoice.open_fatoora_sample)
+        self.assertTrue(invoice._l10n_sa_is_simplified())
+        self.assertEqual(invoice.amount_total, 115)
+        with patch.object(self.env.registry["account.edi.document"], "_process_documents_web_services"):
+            invoice.action_post()
         self._mark_sent(invoice)
         wizard.invalidate_recordset(["checked_invoice_id"])
-        self.assertEqual(wizard.action_test_invoice()["res_id"], invoice.id)
+        self.assertEqual(wizard.action_view_test_invoice()["res_id"], invoice.id)
+        self.assertEqual(invoice.open_fatoora_status, "reported")
+
+    def test_sample_cannot_be_confirmed_or_sent_outside_sandbox(self):
+        wizard = self._wizard()
+        moves = self.env["account.move"]
+        queued = moves.browse(wizard.action_test_invoice()["res_id"])
+        with self.assertRaises(UserError):
+            queued.open_fatoora_sample = False
+        with patch.object(self.env.registry["account.edi.document"], "_process_documents_web_services"):
+            queued.action_post()
+        draft = moves.browse(wizard.action_test_invoice()["res_id"])
+        self.company.l10n_sa_api_mode = "prod"
+        with self.assertRaises(UserError):
+            draft.action_post()
+        with self.assertRaises(UserError):
+            wizard.action_test_invoice()
+        with patch.object(self.env.registry["account.journal"], "_l10n_sa_api_clearance") as submit:
+            format_edi = queued._open_fatoora_document().edi_format_id
+            result = format_edi._l10n_sa_post_zatca_edi(queued)[queued]
+            self.assertEqual(result["blocking_level"], "error")
+            submit.assert_not_called()
+        self.assertFalse(queued.l10n_sa_chain_index)
 
     def test_statuses_and_downloads_do_not_submit(self):
         standard = self._invoice()
@@ -123,6 +157,7 @@ class TestOpenFatoora(TestSaEdiCommon):
     def test_rejection_timeout_and_blocked_invoice(self):
         rejected, timeout, blocked = self._invoice(), self._invoice(), self._invoice()
         rejected._open_fatoora_document().write({"error": "Native rejection", "blocking_level": "error"})
+        timeout._open_fatoora_document().write({"error": "Native timeout", "blocking_level": "warning"})
         timeout.l10n_sa_chain_index = 1
         blocked.l10n_sa_edi_chain_head_id = timeout
         for invoice in (rejected, timeout, blocked):
@@ -130,6 +165,13 @@ class TestOpenFatoora(TestSaEdiCommon):
         self.assertIn("not confirmed", timeout.with_context(lang="en_US").open_fatoora_next_step)
         self.assertIn("blocking invoice", blocked.with_context(lang="en_US").open_fatoora_next_step)
         self.assertEqual(rejected._open_fatoora_document().blocking_level, "error")
+        details = timeout.action_open_fatoora_details()
+        self.assertEqual(details["res_model"], "account.edi.document")
+        self.assertEqual(details["domain"], [("id", "in", timeout._open_fatoora_document().ids)])
+        self.partner_sa.street2 = False
+        self.assertTrue(rejected.open_fatoora_check_customer)
+        self.assertFalse(timeout.open_fatoora_check_customer)
+        self.assertEqual(rejected.action_open_fatoora_customer()["res_id"], self.partner_sa.id)
         waiting = self._invoice()
         accepted = self._invoice()
         self._mark_sent(accepted)
@@ -137,6 +179,9 @@ class TestOpenFatoora(TestSaEdiCommon):
         domain = safe_eval(etree.fromstring(view.arch).xpath("//filter[@name='open_fatoora_attention']")[0].get("domain"))
         moves = rejected | timeout | blocked | waiting | accepted
         self.assertEqual(moves.filtered_domain(domain), rejected | timeout | blocked)
+        queue = self.env.ref("open_fatoora_odoo.action_fatoora_work_queue")
+        self.assertTrue(safe_eval(queue.context)["search_default_open_fatoora_attention"])
+        self.assertIn("open_fatoora_submission_mode", queue.view_id.arch)
 
     def test_download_permissions_and_legacy_mode(self):
         invoice = self._invoice()
@@ -163,6 +208,9 @@ class TestOpenFatoora(TestSaEdiCommon):
         other = self.env["res.company"].create({"name": "Unrelated company"})
         clerk.write({"company_id": other.id, "company_ids": [Command.set(other.ids)]})
         forbidden = invoice.with_user(clerk).with_context(allowed_company_ids=other.ids)
-        for action in (forbidden.action_open_fatoora_xml, forbidden.action_open_fatoora_pdf):
+        for action in (
+            forbidden.action_open_fatoora_xml, forbidden.action_open_fatoora_pdf,
+            forbidden.action_open_fatoora_customer, forbidden.action_open_fatoora_details,
+        ):
             with self.assertRaises(AccessError):
                 action()

@@ -40,13 +40,13 @@
                             invisible="not journal_id"/>
                 </group>
                 <group string="3. Check a test invoice">
-                    <div class="text-muted" invisible="mode != 'sandbox' or checked_invoice_id">
-                        In Sandbox, create a draft with test customer data. Confirm it in Odoo, then look for Cleared or Reported on the invoice.
+                    <div class="text-muted" invisible="mode != 'sandbox' or not connected or checked_invoice_id">
+                        The sample comes with a test customer, a SAR 100 service, and 15% VAT. Creating a draft sends nothing. Confirm it in Odoo to try Sandbox reporting.
                     </div>
                     <field name="checked_invoice_id" invisible="not checked_invoice_id" options="{'no_open': True}"/>
-                    <button type="object" name="action_test_invoice" string="Open sandbox draft" class="btn-link"
-                            invisible="mode != 'sandbox' or not connected or checked_invoice_id"/>
-                    <button type="object" name="action_test_invoice" string="View accepted test invoice" class="btn-link"
+                    <button type="object" name="action_test_invoice" string="Create sample draft" class="btn-primary"
+                            invisible="mode != 'sandbox' or not connected or missing_details"/>
+                    <button type="object" name="action_view_test_invoice" string="View accepted test invoice" class="btn-link"
                             invisible="mode != 'sandbox' or not connected or not checked_invoice_id"/>
                     <field name="preview"/>
                 </group>

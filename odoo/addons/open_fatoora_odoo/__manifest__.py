@@ -1,7 +1,7 @@
 {
     "name": "Open Fatoora",
     "summary": "Fatoora setup and invoice status inside Odoo",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "author": "Sheraz",
     "website": "https://github.com/sherazh14/open-fatoora",
     # Odoo has no MIT selection; the repository LICENSE is MIT.

@@ -215,12 +215,8 @@ msgstr ""
 
 #. module: open_fatoora_odoo
 #: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
-msgid ""
-"In Sandbox, create a draft with test customer data. Confirm it in Odoo, then"
-" look for Cleared or Reported on the invoice."
-msgstr ""
-"أنشئ مسودة ببيانات عميل تجريبية في بيئة المطور. أكّدها في أودو، ثم تحقق من "
-"ظهور «معتمدة» أو «تم الإبلاغ» على الفاتورة."
+msgid "The sample comes with a test customer, a SAR 100 service, and 15% VAT. Creating a draft sends nothing. Confirm it in Odoo to try Sandbox reporting."
+msgstr "يتضمن المثال عميلاً تجريبياً وخدمة بقيمة ١٠٠ ريال وضريبة ١٥٪. إنشاء المسودة لا يرسل شيئًا. أكّدها في أودو لتجربة الإبلاغ في بيئة المطوّر."
 
 #. module: open_fatoora_odoo
 #: model:ir.model,name:open_fatoora_odoo.model_account_move
@@ -308,8 +304,8 @@ msgstr ""
 #. module: open_fatoora_odoo
 #: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_next_step
 #: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__open_fatoora_next_step
-msgid "Open Fatoora Next Step"
-msgstr ""
+msgid "Next step"
+msgstr "الخطوة التالية"
 
 #. module: open_fatoora_odoo
 #: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_edi_document__open_fatoora_submission_mode
@@ -328,8 +324,8 @@ msgstr "فتح إعدادات دفتر اليومية"
 
 #. module: open_fatoora_odoo
 #: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
-msgid "Open sandbox draft"
-msgstr "فتح مسودة اختبارية"
+msgid "Create sample draft"
+msgstr "إنشاء مسودة اختبارية"
 
 #. module: open_fatoora_odoo
 #. odoo-python
@@ -508,3 +504,84 @@ msgstr "بانتظار رد الهيئة"
 #: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
 msgid "XML"
 msgstr "تنزيل XML"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "Sandbox sample — not a tax invoice."
+msgstr "مثال لبيئة المطوّر — ليس فاتورة ضريبية."
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "Open customer"
+msgstr "فتح بيانات العميل"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "View EDI details"
+msgstr "عرض تفاصيل الفوترة الإلكترونية"
+
+#. module: open_fatoora_odoo
+#: model:ir.actions.act_window,name:open_fatoora_odoo.action_fatoora_work_queue
+#: model:ir.ui.menu,name:open_fatoora_odoo.menu_fatoora_work_queue
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_fatoora_work_queue
+msgid "Fatoora work queue"
+msgstr "متابعة فاتورة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_fatoora_work_queue
+msgid "Number"
+msgstr "الرقم"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_fatoora_work_queue
+msgid "Customer"
+msgstr "العميل"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "No accepted Sandbox invoice was found for this journal."
+msgstr "لا توجد فاتورة اختبارية مقبولة في دفتر اليومية هذا."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Enable a 15% sales tax excluded from the price before creating the sample."
+msgstr "فعّل ضريبة مبيعات بنسبة ١٥٪ غير مشمولة في السعر قبل إنشاء المثال."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Fatoora Sandbox Customer"
+msgstr "عميل فاتورة التجريبي"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Sandbox sample service"
+msgstr "خدمة تجريبية لبيئة المطوّر"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "The Sandbox sample label cannot be removed."
+msgstr "لا يمكن إزالة علامة الفاتورة الاختبارية."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+#: code:addons/open_fatoora_odoo/models/account_edi_format.py:0
+msgid "Fatoora sample invoices can only be confirmed and sent in the Saudi Sandbox."
+msgstr "لا يمكن تأكيد فواتير فاتورة الاختبارية أو إرسالها إلا في بيئة المطوّر السعودية."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Review the customer's address or tax details."
+msgstr "راجع عنوان العميل أو بياناته الضريبية."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "No customer details need review on this invoice."
+msgstr "لا توجد بيانات عميل تحتاج إلى مراجعة في هذه الفاتورة."
