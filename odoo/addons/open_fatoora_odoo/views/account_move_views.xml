@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_open_fatoora" model="ir.ui.view">
+        <field name="name">account.move.form.open.fatoora</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook[1]" position="before">
+                <group string="Fatoora" invisible="country_code != 'SA' or move_type not in ('out_invoice', 'out_refund') or state == 'cancel'">
+                    <group>
+                        <field name="open_fatoora_status" widget="badge" invisible="not open_fatoora_status"
+                               decoration-success="open_fatoora_status in ('cleared', 'reported')"
+                               decoration-warning="open_fatoora_status in ('waiting', 'attention')"/>
+                        <field name="open_fatoora_submission_mode" invisible="not open_fatoora_submission_mode"/>
+                        <field name="open_fatoora_mode"/>
+                    </group>
+                    <group>
+                        <div class="alert alert-info" role="status"
+                             invisible="open_fatoora_submission_mode not in ('sandbox', 'preprod') and (open_fatoora_mode == 'prod' or open_fatoora_submission_mode in ('prod', 'unknown'))">
+                            Test mode — do not use test documents as live tax invoices.
+                        </div>
+                        <field name="open_fatoora_next_step" nolabel="1"/>
+                        <field name="open_fatoora_has_xml" invisible="1"/>
+                        <button name="action_show_chain_head" type="object" string="Open blocking invoice"
+                                class="btn-link" invisible="not l10n_sa_edi_chain_head_id or open_fatoora_status != 'attention'"/>
+                        <div class="d-flex gap-2" invisible="open_fatoora_status not in ('cleared', 'reported')">
+                            <button name="action_open_fatoora_pdf" type="object" string="PDF" class="btn-secondary"
+                                    invisible="open_fatoora_status == 'cleared' and not open_fatoora_has_xml"/>
+                            <button name="action_open_fatoora_xml" type="object" string="XML" class="btn-secondary"
+                                    invisible="not open_fatoora_has_xml"/>
+                        </div>
+                    </group>
+                    <field name="l10n_sa_edi_chain_head_id" invisible="1"/>
+                    <field name="country_code" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_filter_open_fatoora" model="ir.ui.view">
+        <field name="name">account.move.search.open.fatoora</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="open_fatoora_attention" string="Fatoora: Needs attention"
+                        domain="[('company_id.account_fiscal_country_id.code', '=', 'SA'),
+                                 ('state', '=', 'posted'), ('move_type', 'in', ('out_invoice', 'out_refund')),
+                                 '|',
+                                 ('edi_document_ids', 'any', [('edi_format_id.code', '=', 'sa_zatca'),
+                                    ('state', 'not in', ('to_send', 'sent'))]),
+                                 '&amp;',
+                                 ('edi_document_ids', 'any', [('edi_format_id.code', '=', 'sa_zatca'), ('state', '=', 'to_send')]),
+                                 '|', '|',
+                                 ('l10n_sa_edi_chain_head_id', '!=', False),
+                                 ('l10n_sa_chain_index', '!=', 0),
+                                 ('edi_document_ids', 'any', [('edi_format_id.code', '=', 'sa_zatca'),
+                                    ('state', '=', 'to_send'), '|', ('blocking_level', '!=', False), ('error', '!=', False)])]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,510 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* open_fatoora_odoo
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "1. Company details"
+msgstr "١. بيانات الشركة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "2. Connect a sales journal"
+msgstr "٢. ربط دفتر يومية المبيعات"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "3. Check a test invoice"
+msgstr "٣. تجربة فاتورة اختبارية"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "<strong>Example only — not a tax invoice</strong>"
+msgstr "<strong>مثال فقط — ليس فاتورة ضريبية</strong>"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid ""
+"An accepted business invoice shows Cleared. An accepted consumer invoice "
+"shows Reported. This preview creates no invoice and sends nothing."
+msgstr ""
+"تظهر حالة «معتمدة» لفاتورة المنشأة المقبولة، و«تم الإبلاغ» لفاتورة المستهلك "
+"المقبولة. هذه المعاينة لا تنشئ فاتورة ولا ترسل شيئًا."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Ask an administrator to check Fatoora setup for this sales journal."
+msgstr "اطلب من المسؤول مراجعة إعدادات فاتورة لدفتر يومية المبيعات."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__certificate_expiry
+msgid "Certificate expiry"
+msgstr "انتهاء صلاحية الشهادة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_fatoora_settings
+msgid ""
+"Check company details, connect a sales journal, and try a sandbox invoice."
+msgstr ""
+"راجع بيانات الشركة، واربط دفتر يومية المبيعات، وجرّب فاتورة في بيئة "
+"الاختبار."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Check the company details and the journal’s Fatoora settings first."
+msgstr "راجع بيانات الشركة وإعدادات فاتورة في دفتر اليومية أولًا."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Check the electronic document in Odoo."
+msgstr "راجع المستند الإلكتروني في أودو."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Choose a Saudi sales journal from the active company."
+msgstr "اختر دفتر يومية مبيعات سعوديًا للشركة النشطة."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_status__cleared
+msgid "Cleared"
+msgstr "معتمدة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Company details"
+msgstr "بيانات الشركة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Company details are ready."
+msgstr "بيانات الشركة جاهزة."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Complete the invoice, then confirm it in Odoo."
+msgstr "أكمل بيانات الفاتورة، ثم أكّدها في أودو."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Connect the journal in Sandbox before checking a test invoice."
+msgstr "اربط دفتر اليومية ببيئة المطور قبل تجربة فاتورة اختبارية."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__connected
+msgid "Connected"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Country: Saudi Arabia"
+msgstr "الدولة: المملكة العربية السعودية"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Currency: SAR"
+msgstr "العملة: الريال السعودي"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_mode
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__open_fatoora_mode
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__mode
+msgid "Current company mode"
+msgstr "البيئة الحالية للشركة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_edi_document__display_name
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__display_name
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__edi_enabled
+msgid "Edi Enabled"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Edit company details"
+msgstr "تعديل بيانات الشركة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model,name:open_fatoora_odoo.model_account_edi_document
+msgid "Electronic Document for an account.move"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Enable Saudi electronic invoicing in the journal first."
+msgstr "فعّل الفوترة الإلكترونية السعودية في دفتر اليومية أولًا."
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Enter OTP"
+msgstr "إدخال رمز التحقق"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid ""
+"Example invoice: a SAR 100.00 service, SAR 15.00 VAT, SAR 115.00 total."
+msgstr ""
+"مثال: خدمة بقيمة ١٠٠ ريال، وضريبة بقيمة ١٥ ريالًا، وإجمالي ١١٥ ريالًا."
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "Fatoora"
+msgstr "فاتورة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_fatoora_settings
+msgid "Fatoora setup"
+msgstr "إعداد فاتورة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_status
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__open_fatoora_status
+msgid "Fatoora status"
+msgstr "حالة الإرسال"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_invoice_filter_open_fatoora
+msgid "Fatoora: Needs attention"
+msgstr "فاتورة: تحتاج إلى مراجعة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_edi_document__id
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__id
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__id
+msgid "ID"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid ""
+"In Sandbox, create a draft with test customer data. Confirm it in Odoo, then"
+" look for Cleared or Reported on the invoice."
+msgstr ""
+"أنشئ مسودة ببيانات عميل تجريبية في بيئة المطور. أكّدها في أودو، ثم تحقق من "
+"ظهور «معتمدة» أو «تم الإبلاغ» على الفاتورة."
+
+#. module: open_fatoora_odoo
+#: model:ir.model,name:open_fatoora_odoo.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__checked_invoice_id
+msgid "Last accepted sandbox invoice"
+msgstr "آخر فاتورة اختبارية مقبولة"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Legal name"
+msgstr "الاسم القانوني"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__missing_details
+msgid "Missing Details"
+msgstr "البيانات الناقصة"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid ""
+"National address: street, district, city, state, postal code, building and "
+"plot"
+msgstr ""
+"العنوان الوطني: الشارع والحي والمدينة والمنطقة والرمز البريدي ورقم المبنى "
+"ورقم القطعة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_status__attention
+msgid "Needs attention"
+msgstr "تحتاج إلى مراجعة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_status__setup
+msgid "Not connected"
+msgstr "غير مربوط"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_submission_mode__unknown
+msgid "Not recorded for this invoice"
+msgstr "لم تُسجّل لهذه الفاتورة"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Odoo has not confirmed submission yet."
+msgstr "لم يؤكّد أودو الإرسال بعد."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Odoo has not stored the submitted XML for this invoice."
+msgstr "لم يحفظ أودو ملف XML المرسل لهذه الفاتورة."
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid ""
+"Odoo will open its own OTP form. In Simulation or Production, use an OTP "
+"from the matching Fatoora portal."
+msgstr ""
+"سيفتح أودو نموذج رمز التحقق. في المحاكاة أو الإنتاج، استخدم رمزًا من بوابة "
+"فاتورة الخاصة بتلك البيئة."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_has_xml
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__open_fatoora_has_xml
+msgid "Open Fatoora Has Xml"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_next_step
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__open_fatoora_next_step
+msgid "Open Fatoora Next Step"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_edi_document__open_fatoora_submission_mode
+msgid "Open Fatoora Submission Mode"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "Open blocking invoice"
+msgstr "فتح الفاتورة التي أوقفت الإرسال"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Open journal settings"
+msgstr "فتح إعدادات دفتر اليومية"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Open sandbox draft"
+msgstr "فتح مسودة اختبارية"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "Open the blocking invoice in Odoo to resolve the queue."
+msgstr "افتح الفاتورة التي أوقفت الإرسال لمعالجة المشكلة."
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "PDF"
+msgstr "تنزيل PDF"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_edi_document__open_fatoora_submission_mode__prod
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_submission_mode__prod
+msgid "Production"
+msgstr "بيئة الإنتاج"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_status__reported
+msgid "Reported"
+msgstr "تم الإبلاغ"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__journal_id
+msgid "Sales journal"
+msgstr "دفتر يومية المبيعات"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_edi_document__open_fatoora_submission_mode__sandbox
+msgid "Sandbox"
+msgstr "بيئة المطور"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Sandbox invoice"
+msgstr "فاتورة بيئة المطور"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Sandbox is for practice. Invoices sent here are not live tax invoices."
+msgstr ""
+"بيئة المطور مخصّصة للتجربة. الفواتير المرسلة إليها ليست فواتير ضريبية فعلية."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_submission_mode__sandbox
+msgid "Sandbox — test only"
+msgstr "بيئة المطور — للاختبار فقط"
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "See Odoo’s EDI details for the problem and how to continue."
+msgstr ""
+"راجع تفاصيل الفوترة الإلكترونية في أودو لمعرفة المشكلة والخطوة التالية."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "See the chatter for any messages from ZATCA."
+msgstr "راجع سجل المحادثات للاطلاع على رسائل الهيئة."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Seller identification type and number"
+msgstr "نوع معرّف البائع ورقمه"
+
+#. module: open_fatoora_odoo
+#: model:ir.actions.act_window,name:open_fatoora_odoo.action_open_fatoora_setup
+#: model:ir.model,name:open_fatoora_odoo.model_open_fatoora_setup
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_fatoora_settings
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "Set up Fatoora"
+msgstr "إعداد فاتورة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_open_fatoora_setup__preview
+msgid "Show example (no submission)"
+msgstr "عرض مثال (دون إرسال)"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_edi_document__open_fatoora_submission_mode__preprod
+msgid "Simulation"
+msgstr "بيئة المحاكاة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid ""
+"Simulation uses your own test credentials. Production sends real invoices. "
+"To change the mode, use Odoo’s ZATCA settings."
+msgstr ""
+"تستخدم المحاكاة بيانات اختبار خاصة بك. تُرسل بيئة الإنتاج فواتير فعلية. غيّر"
+" البيئة من إعدادات الفوترة الإلكترونية في أودو."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_submission_mode__preprod
+msgid "Simulation — test only"
+msgstr "بيئة المحاكاة — للاختبار فقط"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,help:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_mode
+#: model:ir.model.fields,help:open_fatoora_odoo.field_account_move__open_fatoora_mode
+#: model:ir.model.fields,help:open_fatoora_odoo.field_open_fatoora_setup__mode
+msgid "Specifies which API the system should use"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_bank_statement_line__open_fatoora_submission_mode
+#: model:ir.model.fields,field_description:open_fatoora_odoo.field_account_move__open_fatoora_submission_mode
+msgid "Submission environment"
+msgstr "بيئة إرسال الفاتورة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "Test mode — do not use test documents as live tax invoices."
+msgstr "وضع الاختبار — لا تستخدم المستندات الاختبارية كفواتير ضريبية فعلية."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid "The Fatoora document is not ready to download."
+msgstr "مستند فاتورة غير جاهز للتنزيل."
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields,help:open_fatoora_odoo.field_open_fatoora_setup__certificate_expiry
+msgid "The date on which the certificate expires"
+msgstr ""
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_move.py:0
+msgid ""
+"The outcome is not confirmed. Check Odoo’s EDI details before retrying."
+msgstr ""
+"نتيجة الإرسال غير مؤكدة. راجع تفاصيل الفوترة الإلكترونية في أودو قبل إعادة "
+"المحاولة."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/models/account_edi_document.py:0
+msgid "The recorded Fatoora environment cannot be edited."
+msgstr "لا يمكن تعديل بيئة الإرسال المسجّلة."
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "This journal is connected."
+msgstr "تم ربط دفتر اليومية."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "Use Fatoora setup in your active company as an administrator."
+msgstr "افتح إعداد فاتورة للشركة النشطة باستخدام حساب مسؤول."
+
+#. module: open_fatoora_odoo
+#. odoo-python
+#: code:addons/open_fatoora_odoo/wizard/setup.py:0
+msgid "VAT number (15 digits, starting and ending with 3)"
+msgstr "رقم ضريبة القيمة المضافة (١٥ رقمًا، يبدأ وينتهي بالرقم ٣)"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_open_fatoora_setup_form
+msgid "View accepted test invoice"
+msgstr "عرض الفاتورة الاختبارية المقبولة"
+
+#. module: open_fatoora_odoo
+#: model:ir.model.fields.selection,name:open_fatoora_odoo.selection__account_move__open_fatoora_status__waiting
+msgid "Waiting for ZATCA"
+msgstr "بانتظار رد الهيئة"
+
+#. module: open_fatoora_odoo
+#: model_terms:ir.ui.view,arch_db:open_fatoora_odoo.view_move_form_open_fatoora
+msgid "XML"
+msgstr "تنزيل XML"

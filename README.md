@@ -2,11 +2,14 @@
 
 [العربية](README.ar.md)
 
-A till in the browser for Fatoora (ZATCA Phase 2). Paste the portal OTP, sell, print the QR.
+Use Fatoora (ZATCA Phase 2) from a browser till or directly inside Odoo.
 
-MIT. Written by [Sheraz](https://github.com/sherazh14). Not a ZATCA product; sandbox it before you go live.
+- **Browser POS:** Set up Fatoora, issue invoices, and print QR receipts. [Run the web app](#run-the-browser-pos) or [use the JSON API](#api).
+- **Odoo add-on:** Set up Fatoora and track invoices and credit notes in self-hosted **Odoo 19 Community**. Odoo handles signing and submission; the browser POS isn't required. [Try it with Docker or install it on your Odoo server](odoo/README.md) · [دليل أودو بالعربية](odoo/README.ar.md).
 
-## Run
+MIT. Written by [Sheraz](https://github.com/sherazh14). Not a ZATCA product.
+
+## Run the browser POS
 
 ```bash
 git clone https://github.com/sherazh14/open-fatoora.git
