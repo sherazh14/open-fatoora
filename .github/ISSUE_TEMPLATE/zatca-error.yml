@@ -1,0 +1,17 @@
+name: ZATCA error
+description: Clearance or reporting failed
+labels: [zatca]
+body:
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options: [developer, simulation, production]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: ZATCA JSON (redact secrets)
+    validations:
+      required: true

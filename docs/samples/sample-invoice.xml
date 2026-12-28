@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Placeholder UBL 2.1 envelope. After onboarding, Open Fatoora stores the real
+  signed XML (and ZATCA-stamped XML for B2B clearance) on each Invoice row.
+  Run the POS in developer mode to generate a live sample, then download PDF
+  (XML is embedded as an attachment).
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
+  <ID>SIM-000001</ID>
+  <IssueDate>2026-12-28</IssueDate>
+  <DocumentCurrencyCode>SAR</DocumentCurrencyCode>
+  <AccountingSupplierParty>
+    <Party>
+      <PartyLegalEntity>
+        <RegistrationName>Open Fatoora Test Company</RegistrationName>
+      </PartyLegalEntity>
+      <PartyTaxScheme>
+        <CompanyID>399999999900003</CompanyID>
+      </PartyTaxScheme>
+    </Party>
+  </AccountingSupplierParty>
+  <LegalMonetaryTotal>
+    <TaxExclusiveAmount currencyID="SAR">100.00</TaxExclusiveAmount>
+    <TaxInclusiveAmount currencyID="SAR">115.00</TaxInclusiveAmount>
+    <PayableAmount currencyID="SAR">115.00</PayableAmount>
+  </LegalMonetaryTotal>
+</Invoice>

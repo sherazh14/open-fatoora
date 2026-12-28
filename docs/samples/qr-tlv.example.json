@@ -1,0 +1,14 @@
+{
+  "description": "Decoded 9-tag Phase 2 TLV QR payload (tags 1–5 always present; 6–9 after signing).",
+  "fields": {
+    "1_sellerName": "Open Fatoora Test Company",
+    "2_vatNumber": "399999999900003",
+    "3_timestamp": "2026-12-28T10:00:00Z",
+    "4_totalInclVat": "115.00",
+    "5_vatTotal": "15.00",
+    "6_invoiceHash": "base64 SHA-256 of the canonicalised invoice",
+    "7_ecdsaSignature": "base64 DER signature of the invoice hash",
+    "8_publicKey": "DER SubjectPublicKeyInfo",
+    "9_certificateSignature": "ZATCA CA signature of the CSID (simplified invoices)"
+  }
+}

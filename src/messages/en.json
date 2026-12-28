@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "Open Fatoora",
+    "tagline": "ZATCA Phase 2 web POS"
+  },
+  "nav": {
+    "pos": "POS",
+    "invoices": "Ledger",
+    "onboarding": "Onboarding",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "login": {
+    "title": "Sign in",
+    "password": "Password",
+    "submit": "Enter",
+    "hint": "Default after seed: openfatoora"
+  },
+  "pos": {
+    "title": "Point of sale",
+    "b2c": "B2C simplified",
+    "b2b": "B2B standard",
+    "cart": "Cart",
+    "empty": "Tap items to add them",
+    "checkout": "Issue invoice",
+    "buyerVat": "Buyer VAT number",
+    "buyerName": "Buyer name",
+    "subtotal": "Subtotal",
+    "vat": "VAT 15%",
+    "total": "Total",
+    "needOnboard": "Complete the onboarding wizard before selling."
+  },
+  "onboarding": {
+    "title": "Fatoora onboarding",
+    "intro": "Paste the OTP from the Fatoora portal. In developer sandbox any 6 digits work.",
+    "otp": "OTP",
+    "generateCsr": "Generate CSR & key",
+    "complete": "Request CSIDs",
+    "ready": "This device is onboarded.",
+    "dryRun": "Dry-run mode is on: no live ZATCA calls."
+  },
+  "ledger": {
+    "title": "Invoice ledger",
+    "refund": "Credit note",
+    "pdf": "PDF",
+    "print": "Print",
+    "empty": "No invoices yet"
+  },
+  "settings": {
+    "title": "Settings",
+    "environment": "ZATCA environment",
+    "webhook": "Webhook URL",
+    "apiKeys": "API keys",
+    "createKey": "Create key",
+    "save": "Save"
+  }
+}

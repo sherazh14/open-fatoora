@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AppSettings {
+  id             String   @id @default("default")
+  passwordHash   String
+  webhookUrl     String?
+  webhookSecret  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Seller {
+  id               String   @id @default("default")
+  nameAr           String
+  nameEn           String
+  vatNumber        String
+  crNumber         String
+  street           String
+  buildingNumber   String
+  additionalNumber String
+  district         String
+  city             String
+  postalCode       String
+  countryCode      String   @default("SA")
+  industry         String   @default("Retail")
+  environment      String   @default("developer")
+  egs              EgsUnit?
+}
+
+model EgsUnit {
+  id                    String    @id @default("default")
+  sellerId              String    @unique
+  seller                Seller    @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  commonName            String
+  serialNumber          String
+  organizationUnit      String
+  encryptedPrivateKey   String    @db.Text
+  csrPem                String?   @db.Text
+  csrBase64             String?   @db.Text
+  complianceCsid        String?   @db.Text
+  complianceSecret      String?   @db.Text
+  complianceRequestId   String?
+  productionCsid        String?   @db.Text
+  productionSecret      String?   @db.Text
+  productionRequestId   String?
+  onboardedAt           DateTime?
+  icv                   Int       @default(0)
+  pih                   String?
+}
+
+model Product {
+  id        String  @id @default(cuid())
+  sku       String  @unique
+  nameAr    String
+  nameEn    String
+  unitPrice String
+  vatRate   String  @default("15")
+  active    Boolean @default(true)
+}
+
+model Customer {
+  id               String  @id @default(cuid())
+  nameAr           String
+  nameEn           String
+  vatNumber        String?
+  street           String?
+  buildingNumber   String?
+  additionalNumber String?
+  district         String?
+  city             String?
+  postalCode       String?
+  invoices         Invoice[]
+}
+
+model Invoice {
+  id               String        @id @default(cuid())
+  number           String        @unique
+  uuid             String        @unique
+  typeCode         String
+  kind             String
+  status           String
+  customerId       String?
+  customer         Customer?     @relation(fields: [customerId], references: [id])
+  customerVat      String?
+  customerName     String?
+  billingReference String?
+  noteReason       String?
+  taxExclusive     String
+  vatAmount        String
+  taxInclusive     String
+  invoiceHash      String?
+  qrTlv            String?       @db.Text
+  signedXml        String?       @db.Text
+  zatcaResponse    String?       @db.Text
+  zatcaStatus      String?
+  pdfBytes         Bytes?
+  createdAt        DateTime      @default(now())
+  lines            InvoiceLine[]
+}
+
+model InvoiceLine {
+  id         String  @id @default(cuid())
+  invoiceId  String
+  invoice    Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  name       String
+  quantity   String
+  unitPrice  String
+  lineTotal  String
+  vatAmount  String
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  name       String
+  keyHash    String    @unique
+  prefix     String
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+}
+
+model AuditEvent {
+  id        String   @id @default(cuid())
+  action    String
+  detail    String   @db.Text
+  createdAt DateTime @default(now())
+}
