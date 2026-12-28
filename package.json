@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "author": "Sheraz (https://github.com/sherazh14)",
-  "description": "MIT-licensed ZATCA Phase 2 web POS for Saudi Arabia — bilingual RTL, onboarding wizard, B2C/B2B invoices, REST API.",
+  "description": "Browser till for Fatoora. Paste an OTP, issue the invoice, print the QR.",
   "repository": {
     "type": "git",
     "url": "https://github.com/sherazh14/open-fatoora.git"

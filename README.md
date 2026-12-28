@@ -2,21 +2,11 @@
 
 [العربية](README.ar.md)
 
-MIT-licensed **ZATCA Phase 2** web POS for Saudi Arabia. Arabic-first (RTL), English toggle, onboarding wizard, B2C reporting, B2B clearance, credit notes, and a JSON REST API.
+A till in the browser for Fatoora (ZATCA Phase 2). Paste the portal OTP, sell, print the QR.
 
-**Author:** [Sheraz](https://github.com/sherazh14) · **License:** MIT
+MIT. Written by [Sheraz](https://github.com/sherazh14). Not a ZATCA product; sandbox it before you go live.
 
-> Unofficial community software. Not affiliated with, endorsed by, or certified by ZATCA (Zakat, Tax and Customs Authority). Passing local checks does not mean an invoice is accepted. Test on the developer sandbox before production.
-
-## Why this exists
-
-Saudi SMEs and agencies still bounce between OpenSSL, Java SDKs, and proprietary portals. Open Fatoora is a clone-and-run Next.js app: paste a Fatoora OTP, sell, print a TLV QR, and POST orders from WooCommerce or a custom storefront.
-
-## Stack
-
-Next.js App Router · React 19 · TypeScript · Tailwind · shadcn-style UI · PostgreSQL · Prisma · [fawtara](https://github.com/seifeddineamireche/fawtara) (MIT XML/crypto)
-
-## Quick start (Docker)
+## Run
 
 ```bash
 git clone https://github.com/sherazh14/open-fatoora.git
@@ -25,34 +15,24 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open http://localhost:3000 (Arabic RTL). Password after seed: `openfatoora`.
+http://localhost:3000 — login `openfatoora`. UI starts in Arabic.
 
-Then **Onboarding → Generate CSR → Request CSIDs**. With `ZATCA_DRY_RUN=1` (default in Compose) this stays local. Set `ZATCA_DRY_RUN=0` to call ZATCA’s developer sandbox (VAT `399999999900003`, OTP can be dummy).
+Compose sets `ZATCA_DRY_RUN=1` so onboarding does not call ZATCA. Flip it to `0` for the developer sandbox (VAT `399999999900003`; any OTP).
 
-## Local without Docker
+Without Docker: Postgres up, then `npx prisma migrate deploy`, `npx tsx prisma/seed.ts`, `npm run dev`.
 
-```bash
-cp .env.example .env
-# start Postgres, then:
-npx prisma migrate deploy
-npx tsx prisma/seed.ts
-npm run dev
-```
+Vercel/Railway need a `DATABASE_URL`. Copy `.env.example`.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sherazh14/open-fatoora&env=DATABASE_URL,AUTH_SECRET,ZATCA_KEY_SECRET,ADMIN_PASSWORD)
+## What it does
 
-Vercel needs a hosted Postgres `DATABASE_URL` (Neon, Supabase, or Railway).
+- Builds the CSR and fetches compliance / production CSIDs
+- Simplified invoices (report) and standard invoices (clear), 15% VAT
+- Credit notes (type 381)
+- `POST /api/v1/invoices` if you already have an order JSON
 
-## Features (v1.0)
+Signing goes through [fawtara](https://github.com/seifeddineamireche/fawtara). Keys sit in Postgres, AES-256-GCM (`ZATCA_KEY_SECRET`).
 
-1. Visual Fatoora onboarding (CSR, compliance CSID, six sample checks, production CSID)
-2. Bilingual POS — B2C simplified (report) and B2B standard (clear) with 15% VAT
-3. Ledger with CLEARED / REPORTED / FAILED / WARNING and Type 381 credit notes
-4. REST API + HMAC webhooks
-5. PDF with embedded UBL XML and thermal print CSS
-
-## REST API
+## API
 
 ```http
 POST /api/v1/invoices
@@ -65,24 +45,8 @@ Content-Type: application/json
 }
 ```
 
-Returns `status`, `qr` (TLV base64), `xml`, `hash`, and `pdfUrl`.
+You get back `status`, `qr`, `xml`, `hash`, `pdfUrl`. Also `GET /api/v1/invoices/:id` and `POST /api/v1/invoices/:id/credit-note`.
 
-```http
-GET  /api/v1/invoices/:id
-POST /api/v1/invoices/:id/credit-note
-```
+If you set a webhook URL in settings, status changes POST with `x-open-fatoora-signature` (HMAC-SHA256 of the body).
 
-Webhook body: `{ "event": "invoice.cleared"|"invoice.reported"|"invoice.failed", "payload": { ... } }` signed with `x-open-fatoora-signature` (HMAC-SHA256 of the raw JSON).
-
-## Samples
-
-- [Decoded TLV QR](docs/samples/qr-tlv.example.json)
-- [Sample UBL outline](docs/samples/sample-invoice.xml)
-
-## Security
-
-Private keys and CSID secrets are wrapped with AES-256-GCM (`ZATCA_KEY_SECRET`). Do not commit `.env` or `*.pem`. Change `ADMIN_PASSWORD` after first login.
-
-## Topics
-
-`zatca` `fatoora` `saudi-arabia` `e-invoicing` `pos` `nextjs` `rtl` `ubl` `ksa` `vat`
+TLV example: [docs/samples/qr-tlv.example.json](docs/samples/qr-tlv.example.json).

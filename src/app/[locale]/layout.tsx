@@ -17,7 +17,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
 export const metadata: Metadata = {
   title: "Open Fatoora",
-  description: "MIT-licensed ZATCA Phase 2 web POS by Sheraz",
+  description: "Browser till for Fatoora",
 };
 
 export function generateStaticParams() {
